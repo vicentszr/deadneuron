@@ -1,4 +1,4 @@
-<?php require 'conexion.php'; ?>
+<?php session_start(); require 'conexion.php'; ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -18,7 +18,13 @@
         <li><a href="#entradas">Entradas</a></li>
         <li><a href="#sobre">Sobre el blog</a></li>
         <li><a href="#contacto">Contacto</a></li>
+        <?php if (isset($_SESSION['usuario_id'])): ?>
+        <li>Hola, <?php echo htmlspecialchars($_SESSION['usuario_nombre'], ENT_QUOTES, 'UTF-8'); ?></li>
+        <li><a href="logout.php">Salir</a></li>
+        <?php else: ?>
         <li><a href="registro.html">Registro</a></li>
+        <li><a href="login.php">Entrar</a></li>
+        <?php endif; ?>
       </ul>
     </nav>
     <button id="tema" type="button">Modo claro</button>

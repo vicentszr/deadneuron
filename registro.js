@@ -47,7 +47,8 @@ formulario.addEventListener('submit', (e) => {
   const resultado = document.getElementById('resultado');
   resultado.textContent = '';
   if (validar()) {
-    resultado.textContent = 'Datos correctos. Cuenta lista para crear.';
+    // Si el formulario es válido se envía a registro.php (POST).
+    formulario.submit();
   }
 });
 formulario.querySelectorAll('input').forEach((input) => {

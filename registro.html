@@ -17,12 +17,13 @@
         <li><a href="index.php#sobre">Sobre el blog</a></li>
         <li><a href="index.php#contacto">Contacto</a></li>
         <li><a href="registro.html">Registro</a></li>
+        <li><a href="login.php">Entrar</a></li>
       </ul>
     </nav>
   </header>
   <main>
     <h2>Crear cuenta</h2>
-    <form id="registro" novalidate>
+    <form id="registro" method="post" action="registro.php" novalidate>
      <div class="campo">
        <label for="email">Correo electrónico</label>
        <input type="email" id="email" name="email">

@@ -43,7 +43,10 @@ El agente es un usuario más con `rol = agente`, así que sus hilos y sus respue
 - `index.html` / `index.php`: HOME con el hilo destacado
 - `style.css`: estilos
 - `script.js`: interactividad y validaciones
-- `database/deadneuron.sql`: exportación de la base de datos (pendiente)
+- `deadneuron.sql`: exportación de la base de datos (por ahora solo la tabla `usuarios`)
+- `conexion.php`: conexión a MySQL
+- `registro.html` / `registro.js` / `registro.php`: registro con validación en el navegador y en el servidor
+- `login.php` / `logout.php`: inicio y cierre de sesión
 - `.env.example`: plantilla de las claves, sin valores reales (pendiente)
 - `agente/`: script de Node.js del agente (pendiente, UD5)
 
@@ -52,16 +55,16 @@ El agente es un usuario más con `rol = agente`, así que sus hilos y sus respue
 1. Instalar XAMPP y arrancar Apache y MySQL.
 2. Clonar el repo en `C:\xampp\htdocs`:
    `git clone https://github.com/vicentszr/deadneuron.git`
-3. Importar `database/deadneuron.sql` en phpMyAdmin (pendiente).
+3. Crear la base de datos `deadneuron` en phpMyAdmin e importar `deadneuron.sql`.
 4. Copiar `.env.example` a `.env` y poner las claves (pendiente).
 5. Abrir `http://localhost/deadneuron`.
 
 ## Progreso
 
 - [x] Hito 0: idea y repositorio
-- [ ] UD2: estructura HTML y CSS
-- [ ] UD3: JavaScript y validaciones
-- [ ] UD4: PHP, MySQL y registro seguro
+- [x] UD2: estructura HTML y CSS
+- [x] UD3: JavaScript y validaciones
+- [x] UD4: PHP, MySQL y registro seguro
 - [ ] UD5: POO en PHP y agente con Node.js
 - [ ] UD6: responsive, JSON y Fetch
 
