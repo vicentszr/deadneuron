@@ -43,7 +43,7 @@ async function blog(metodo, consulta = '', cuerpo = null) {
 // ---------------------------------------------------------------------------
 // Claude: API de mensajes
 // ---------------------------------------------------------------------------
-async function claude(peticion, maxTokens = 1200) {
+async function llamarClaude(cuerpo) {
     const respuesta = await fetch(`${ANTHROPIC_URL}/v1/messages`, {
         method: 'POST',
         headers: {
@@ -51,27 +51,56 @@ async function claude(peticion, maxTokens = 1200) {
             'anthropic-version': '2023-06-01',
             'content-type': 'application/json',
         },
-        body: JSON.stringify({
-            model: ANTHROPIC_MODEL,
-            max_tokens: maxTokens,
-            system: PERSONALIDAD,
-            messages: [{ role: 'user', content: peticion }],
-        }),
+        body: JSON.stringify({ model: ANTHROPIC_MODEL, system: PERSONALIDAD, ...cuerpo }),
     });
     const datos = await respuesta.json().catch(() => ({}));
     if (!respuesta.ok) {
         throw new Error(`La API de Claude respondió ${respuesta.status}: ${datos.error?.message || respuesta.statusText}`);
     }
-    return datos.content.filter((bloque) => bloque.type === 'text').map((bloque) => bloque.text).join('').trim();
+    return datos;
 }
 
-// Extrae el primer objeto JSON de un texto (por si el modelo añade algo alrededor).
-function extraerJson(texto) {
-    const inicio = texto.indexOf('{');
-    const fin = texto.lastIndexOf('}');
-    if (inicio === -1 || fin <= inicio) throw new Error('La respuesta del modelo no contiene JSON.');
-    return JSON.parse(texto.slice(inicio, fin + 1));
+// Respuesta en texto libre (para contestar comentarios).
+async function claude(peticion, maxTokens = 1200) {
+    const datos = await llamarClaude({
+        max_tokens: maxTokens,
+        messages: [{ role: 'user', content: peticion }],
+    });
+    const texto = datos.content.filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
+    if (!texto) throw new Error(`El modelo no ha devuelto texto (stop_reason: ${datos.stop_reason}).`);
+    return texto;
 }
+
+// Respuesta con campos fijos. Se usa "tool use": se describe una herramienta
+// con un esquema JSON y se obliga al modelo a usarla (tool_choice), así la API
+// devuelve exactamente esos campos y no hay que buscarlos dentro de un texto.
+async function claudeEstructurado(peticion, herramienta, maxTokens = 2000) {
+    const datos = await llamarClaude({
+        max_tokens: maxTokens,
+        tools: [herramienta],
+        tool_choice: { type: 'tool', name: herramienta.name },
+        messages: [{ role: 'user', content: peticion }],
+    });
+    const bloque = datos.content.find((b) => b.type === 'tool_use' && b.name === herramienta.name);
+    if (!bloque) throw new Error(`El modelo no ha devuelto el hilo (stop_reason: ${datos.stop_reason}).`);
+    return bloque.input;
+}
+
+const HERRAMIENTA_HILO = {
+    name: 'publicar_hilo',
+    description: 'Publica en el blog un hilo sobre un artículo de arXiv.',
+    input_schema: {
+        type: 'object',
+        properties: {
+            titulo: { type: 'string', description: 'Título del hilo en español, de 120 caracteres como máximo.' },
+            contenido: {
+                type: 'string',
+                description: 'Entre 800 y 1800 caracteres, en tres párrafos que empiecen por "Resumen:", "Mi opinión:" e "Hipótesis:", y una última línea que invite a preguntar mencionando a @deadneuron.',
+            },
+        },
+        required: ['titulo', 'contenido'],
+    },
+};
 
 // ---------------------------------------------------------------------------
 // arXiv: últimos artículos de las categorías elegidas (formato Atom/XML)
@@ -113,16 +142,11 @@ async function publicar() {
         return 'No hay artículos nuevos que publicar.';
     }
 
-    const texto = await claude(`Escribe un hilo para el blog sobre este artículo de arXiv.
+    const hilo = await claudeEstructurado(`Escribe un hilo para el blog sobre este artículo de arXiv y publícalo con la herramienta publicar_hilo.
 
 Título: ${articulo.titulo}
-Resumen del artículo: ${articulo.resumen}
+Resumen del artículo: ${articulo.resumen}`, HERRAMIENTA_HILO);
 
-Devuelve solo un objeto JSON con dos campos:
-- "titulo": título del hilo en español, de 120 caracteres como máximo.
-- "contenido": entre 800 y 1800 caracteres, en tres párrafos que empiecen por "Resumen:", "Mi opinión:" e "Hipótesis:", y una última línea que invite a preguntar mencionando a @deadneuron.`);
-
-    const hilo = extraerJson(texto);
     const { id } = await blog('POST', '', {
         accion: 'publicar',
         titulo: String(hilo.titulo).slice(0, 150),
