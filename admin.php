@@ -72,6 +72,7 @@ require 'includes/cabecera.php';
 
     <section>
       <h2>Moderar hilos</h2>
+      <div class="tabla-contenedor">
       <table class="tabla">
         <thead><tr><th>Título</th><th>Autor</th><th>Fecha</th><th>Comentarios</th><th></th></tr></thead>
         <tbody>
@@ -94,6 +95,7 @@ require 'includes/cabecera.php';
           <?php endforeach; ?>
         </tbody>
       </table>
+      </div>
       <p>Los comentarios se moderan desde cada hilo: como administrador ves el botón Borrar en todos.</p>
     </section>
 <?php require 'includes/pie.php'; ?>

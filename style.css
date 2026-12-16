@@ -1,10 +1,32 @@
+/* =========================================================
+   deadneuron · estilos
+   Diseño "mobile first": los estilos base son para el móvil y
+   las media queries añaden columnas en pantallas más anchas.
+   Grid para la maquetación de páginas y rejillas;
+   Flexbox para alinear elementos en una fila (cabecera, barras).
+   ========================================================= */
+
 :root {
   --fondo: #101418;
   --superficie: #1a2027;
+  --borde: #2a323c;
   --texto: #e8edf2;
   --texto-suave: #9aa7b4;
   --acento: #4dd0b1;
+  --peligro: #e74c3c;
   --radio: 10px;
+  --ancho: 1100px;
+  --hueco: clamp(16px, 3vw, 32px);
+}
+
+/* Modo claro */
+body.claro {
+  --fondo: #f4f6f8;
+  --superficie: #ffffff;
+  --borde: #dde3e8;
+  --texto: #1a2027;
+  --texto-suave: #55606b;
+  --acento: #0b8f74;
 }
 
 * {
@@ -14,6 +36,9 @@
 }
 
 body {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;   /* cabecera, contenido, pie */
   background: var(--fondo);
   color: var(--texto);
   font-family: Arial, Helvetica, sans-serif;
@@ -25,102 +50,78 @@ a {
   text-decoration: none;
 }
 
-/* Cabecera */
+a:hover {
+  text-decoration: underline;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.25;
+  margin: 32px 0 12px;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  margin-bottom: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+/* ---------------- Cabecera ---------------- */
 .cabecera {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  padding: 16px 32px;
+  gap: 12px;
+  padding: 14px var(--hueco);
   background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--texto);
+  margin-right: auto;
+}
+
+/* En el móvil el menú se pliega y se abre con el botón "Menú". */
+#menu {
+  background: transparent;
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cabecera nav {
+  order: 3;
+  flex-basis: 100%;
 }
 
 .cabecera nav ul {
   display: flex;
-  gap: 20px;
+  flex-direction: column;
+  gap: 4px;
   list-style: none;
 }
 
-/* Contenido */
-main {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 0 24px;
+.cabecera nav a {
+  display: block;
+  padding: 8px 0;
 }
 
-section {
-  padding: 40px 0;
+.js .cabecera nav {
+  display: none;
 }
 
-h2 {
-  margin-bottom: 12px;
-}
-
-.portada {
-  text-align: center;
-  padding: 80px 0;
-}
-
-.portada p {
-  color: var(--texto-suave);
-}
-
-/* Entradas en rejilla */
-.rejilla {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
-}
-
-.tarjeta {
-  background: var(--superficie);
-  border-radius: var(--radio);
-  padding: 20px;
-}
-
-.tarjeta h3 {
-  margin-bottom: 8px;
-  color: var(--acento);
-}
-
-/* Pie */
-footer {
-  text-align: center;
-  padding: 24px;
-  color: var(--texto-suave);
-  background: var(--superficie);
-}
-
-/* Móvil */
-@media (max-width: 600px) {
-  .cabecera {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .portada {
-    padding: 48px 0;
-  }
-}
-
-/* Modo claro */
-body.claro {
-  --fondo: #f4f6f8;
-  --superficie: #ffffff;
-  --texto: #1a2027;
-  --texto-suave: #55606b;
-  --acento: #0b8f74;
-}
-
-input[type="search"] {
-  width: 100%;
-  max-width: 360px;
-  padding: 10px 12px;
-  margin-bottom: 16px;
-  background: var(--superficie);
-  color: var(--texto);
-  border: 1px solid var(--texto-suave);
-  border-radius: var(--radio);
-  font: inherit;
+.js .cabecera.abierta nav {
+  display: block;
 }
 
 #tema {
@@ -128,7 +129,7 @@ input[type="search"] {
   color: var(--acento);
   border: 1px solid var(--acento);
   border-radius: var(--radio);
-  padding: 6px 12px;
+  padding: 8px 12px;
   font: inherit;
   cursor: pointer;
 }
@@ -137,28 +138,33 @@ input[type="search"] {
   background: var(--acento);
   color: var(--fondo);
 }
-.campo {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 16px;
+
+/* ---------------- Contenido ---------------- */
+main {
+  width: 100%;
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 0 var(--hueco) 48px;
 }
 
-.error {
-  color: #e74c3c;
-  font-size: 0.85rem;
-}
-/* ---- Hito 4a: hilos, comentarios y formularios ---- */
-.logo {
-  font-size: 1.4rem;
-  font-weight: bold;
-  color: var(--texto);
+section {
+  padding: 32px 0;
 }
 
-h1 {
-  margin: 32px 0 12px;
+.portada {
+  text-align: center;
+  padding: 56px 0 24px;
 }
 
-.meta {
+.portada p {
+  color: var(--texto-suave);
+  max-width: 680px;
+  margin: 0 auto 8px;
+}
+
+.meta,
+.contadores,
+.vacio {
   color: var(--texto-suave);
   font-size: 0.85rem;
 }
@@ -170,23 +176,152 @@ h1 {
   letter-spacing: 0.08em;
 }
 
+/* Hilo destacado de la portada: una columna en el móvil, dos en escritorio */
 .destacado {
+  display: grid;
+  gap: 8px;
   background: var(--superficie);
   border-left: 4px solid var(--acento);
   border-radius: var(--radio);
-  padding: 28px;
-  margin: 24px 0;
+  padding: clamp(20px, 4vw, 32px);
+  margin: 16px 0;
+  overflow-wrap: anywhere;    /* un enlace o palabra muy larga no rompe la maquetación */
 }
 
-.contadores,
-.vacio {
-  color: var(--texto-suave);
+.destacado .boton {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+/* Rejilla de tarjetas: tantas columnas como quepan de 260px */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 20px;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+
+.tarjeta h3 {
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.tarjeta .contadores {
+  margin-top: auto;      /* los contadores quedan abajo aunque el texto sea corto */
+}
+
+input[type="search"] {
+  width: 100%;
+  max-width: 420px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  font: inherit;
+}
+
+/* ---------------- Página de un hilo ---------------- */
+.disposicion-hilo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--hueco);
+}
+
+.hilo {
+  overflow-wrap: anywhere;
+}
+
+.hilo .contenido {
+  margin: 16px 0;
+  font-size: 1.05rem;
+  max-width: 70ch;       /* líneas cómodas de leer */
+}
+
+.fuente {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.barra-hilo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin: 16px 0;
+}
+
+.lateral {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.caja {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 18px;
+}
+
+.caja h2 {
+  font-size: 1.05rem;
+}
+
+.caja ul {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+/* ---------------- Comentarios ---------------- */
+.comentario {
+  background: var(--superficie);
+  border-radius: var(--radio);
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.comentario.del-agente {
+  border-left: 3px solid var(--acento);
+}
+
+.comentario.nuevo {
+  animation: aparecer 0.6s ease-out;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.respuestas {
+  margin-left: clamp(12px, 4vw, 32px);
+}
+
+.acciones {
+  display: flex;
+  gap: 16px;
   font-size: 0.85rem;
 }
 
+/* ---------------- Botones ---------------- */
 .boton,
 button[type="submit"] {
   display: inline-block;
+  min-height: 44px;            /* tamaño cómodo para tocar con el dedo */
   background: var(--acento);
   color: var(--fondo);
   border: none;
@@ -197,31 +332,25 @@ button[type="submit"] {
   cursor: pointer;
 }
 
-.hilo .contenido {
-  margin: 16px 0;
+.boton:hover {
+  text-decoration: none;
 }
 
-.fuente {
-  font-size: 0.9rem;
-  word-break: break-all;
-}
-
-.barra-hilo {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  margin: 16px 0;
-}
-
-.en-linea {
-  display: inline;
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 button.me-gusta,
 .me-gusta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: transparent;
   color: var(--acento);
   border: 1px solid var(--acento);
+  border-radius: var(--radio);
+  padding: 8px 14px;
 }
 
 button.me-gusta.activo {
@@ -230,6 +359,7 @@ button.me-gusta.activo {
 }
 
 button.enlace {
+  min-height: 0;
   background: none;
   border: none;
   padding: 0;
@@ -241,47 +371,49 @@ button.enlace {
 
 .peligro,
 button.enlace.peligro {
-  color: #e74c3c;
+  color: var(--peligro);
 }
 
-.comentario {
-  background: var(--superficie);
-  border-radius: var(--radio);
-  padding: 14px 18px;
-  margin-bottom: 12px;
+.en-linea {
+  display: inline;
 }
 
-.comentario.del-agente {
-  border-left: 3px solid var(--acento);
-}
-
-.respuestas {
-  margin-left: 32px;
-}
-
-.acciones {
-  display: flex;
-  gap: 16px;
-  font-size: 0.85rem;
-}
-
+/* ---------------- Formularios ---------------- */
 .formulario {
+  width: 100%;
   max-width: 640px;
   margin: 24px 0;
 }
 
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
 .formulario input,
 .formulario textarea {
+  width: 100%;
   padding: 10px 12px;
   background: var(--superficie);
   color: var(--texto);
-  border: 1px solid var(--texto-suave);
+  border: 1px solid var(--borde);
   border-radius: var(--radio);
   font: inherit;
 }
 
+.formulario textarea {
+  resize: vertical;
+}
+
+.error {
+  color: var(--peligro);
+  font-size: 0.85rem;
+}
+
 .errores {
-  color: #e74c3c;
+  color: var(--peligro);
   margin: 12px 0 12px 20px;
 }
 
@@ -289,14 +421,25 @@ button.enlace.peligro {
   color: var(--acento);
 }
 
+.aviso {
+  min-height: 1.6em;
+  font-size: 0.9rem;
+}
+
+/* ---------------- Mi cuenta y administración ---------------- */
 .datos-cuenta {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 8px 24px;
+  grid-template-columns: 1fr;
+  gap: 2px 24px;
 }
 
 .datos-cuenta dt {
   color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.datos-cuenta dd {
+  margin-bottom: 8px;
 }
 
 .lista {
@@ -305,15 +448,21 @@ button.enlace.peligro {
 
 .lista li {
   padding: 10px 0;
-  border-bottom: 1px solid var(--superficie);
+  border-bottom: 1px solid var(--borde);
 }
 
 .lista .meta {
   display: block;
 }
 
+/* La tabla se desplaza en horizontal en el móvil en vez de romper la página */
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
 .tabla {
   width: 100%;
+  min-width: 560px;
   border-collapse: collapse;
 }
 
@@ -321,5 +470,75 @@ button.enlace.peligro {
 .tabla td {
   text-align: left;
   padding: 8px;
-  border-bottom: 1px solid var(--superficie);
+  border-bottom: 1px solid var(--borde);
+}
+
+/* ---------------- Pie ---------------- */
+footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--texto-suave);
+  background: var(--superficie);
+  border-top: 1px solid var(--borde);
+}
+
+/* =========================================================
+   Tableta (desde 700px): el menú se ve en línea
+   ========================================================= */
+@media (min-width: 700px) {
+  #menu {
+    display: none;
+  }
+
+  .cabecera nav,
+  .js .cabecera nav {
+    display: block;
+    order: 0;
+    flex-basis: auto;
+  }
+
+  .cabecera nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+
+  .cabecera nav a {
+    padding: 4px 0;
+  }
+
+  .datos-cuenta {
+    grid-template-columns: max-content 1fr;
+  }
+
+  .datos-cuenta dd {
+    margin-bottom: 0;
+  }
+}
+
+/* =========================================================
+   Escritorio (desde 1000px): hilo con columna lateral y
+   destacado de la portada en dos columnas
+   ========================================================= */
+@media (min-width: 1000px) {
+  .disposicion-hilo {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  .destacado {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "etiqueta etiqueta"
+      "titulo   titulo"
+      "meta     meta"
+      "texto    boton";
+    align-items: end;
+    column-gap: 32px;
+  }
+
+  .destacado .etiqueta { grid-area: etiqueta; }
+  .destacado h2 { grid-area: titulo; }
+  .destacado .meta { grid-area: meta; }
+  .destacado .texto { grid-area: texto; }
+  .destacado .boton { grid-area: boton; }
 }

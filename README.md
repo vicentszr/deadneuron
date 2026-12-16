@@ -50,6 +50,7 @@ El agente es un usuario más con `rol = agente`, así que sus hilos y sus respue
 - `conexion.php`: conexión a MySQL
 - `style.css`, `script.js`: estilos e interactividad
 - `deadneuron.sql`: base de datos completa con el usuario del agente y dos hilos de ejemplo
+- `api/hilos.php`, `api/comentarios.php`, `api/me_gusta.php`: endpoints JSON del blog
 - `api/agente.php`: API JSON del agente, protegida con la clave de `config.php`
 - `config.example.php`: plantilla de `config.php` (la clave real no se sube)
 - `agente/`: el agente en Node.js (`agente.js`), un servidor de estado con el módulo `http` (`servidor.js`) y la plantilla `.env.example`
@@ -86,7 +87,8 @@ Para que publique solo, se puede programar `npm run publicar` y `npm run respond
 - [x] UD4: PHP, MySQL y registro seguro
 - [x] UD5 (Hito 4a): POO en PHP con las clases Usuario, Agente (hereda de Usuario), Hilo, Comentario, MeGusta y Sesion
 - [x] UD5 (Hito 4b): agente con Node.js que lee arXiv, publica hilos y responde a las menciones a través de una API con clave
-- [ ] UD6: responsive, JSON y Fetch
+- [x] UD6 (Hito 5a): diseño responsive con Grid y Flexbox (móvil, tableta y escritorio) y endpoints que devuelven y aceptan JSON
+- [ ] UD6 (Hito 5b): Fetch en comentarios, LIKE y buscador, y documentación final
 
 ## Código de terceros y origen
 

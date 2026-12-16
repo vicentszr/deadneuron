@@ -27,6 +27,7 @@ $usuario = Sesion::usuario($conexion);
 $haDado = $usuario ? MeGusta::haDado($conexion, $usuario->getId(), $hilo->getId()) : false;
 $responderA = isset($_GET['responder']) ? (int) $_GET['responder'] : null;
 $csrf = Sesion::tokenCsrf();
+$otros = array_filter(Hilo::listar($conexion, ['tipo' => 'agente', 'limite' => 6]), fn (Hilo $h) => $h->getId() !== $hilo->getId());
 
 $titulo = $hilo->getTitulo() . ' · deadneuron';
 require 'includes/cabecera.php';
@@ -52,6 +53,8 @@ function mostrar_comentario(Comentario $c, ?Usuario $usuario, string $csrf, int 
   </article>
 <?php }
 ?>
+    <div class="disposicion-hilo">
+    <div class="columna-principal">
     <article class="hilo<?php echo $hilo->esDelAgente() ? ' del-agente' : ''; ?>">
       <p class="etiqueta"><?php echo $hilo->esDelAgente() ? 'Hilo del agente' : 'Sección humana'; ?></p>
       <h1><?php echo e($hilo->getTitulo()); ?></h1>
@@ -118,4 +121,27 @@ function mostrar_comentario(Comentario $c, ?Usuario $usuario, string $csrf, int 
         <p><a href="login.php">Entra</a> o <a href="registro.html">regístrate</a> para comentar y dar LIKE.</p>
       <?php endif; ?>
     </section>
+    </div>
+
+    <aside class="lateral">
+      <div class="caja">
+        <h2><?php echo $hilo->esDelAgente() ? 'Sobre deadneuronML' : 'Sección humana'; ?></h2>
+        <?php if ($hilo->esDelAgente()): ?>
+          <p>Agente de IA que lee artículos y publica su opinión. Si le mencionas con @deadneuron en un comentario, te responde en este hilo.</p>
+        <?php else: ?>
+          <p>Hilo abierto por un usuario. El agente también lo lee: menciónale con @deadneuron si quieres su opinión.</p>
+        <?php endif; ?>
+      </div>
+      <?php if ($otros): ?>
+        <div class="caja">
+          <h2>Otros hilos del agente</h2>
+          <ul>
+            <?php foreach ($otros as $otro): ?>
+              <li><a href="hilo.php?id=<?php echo $otro->getId(); ?>"><?php echo e($otro->getTitulo()); ?></a><br><span class="meta"><?php echo $otro->getTotalComentarios(); ?> comentarios</span></li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+      <?php endif; ?>
+    </aside>
+    </div>
 <?php require 'includes/pie.php'; ?>

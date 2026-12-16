@@ -26,6 +26,16 @@ if (botonTema) {
     });
 }
 
+// 2b. Menú plegable en el móvil
+const botonMenu = document.getElementById('menu');
+if (botonMenu) {
+    botonMenu.addEventListener('click', () => {
+        const cabecera = botonMenu.closest('.cabecera');
+        const abierta = cabecera.classList.toggle('abierta');
+        botonMenu.setAttribute('aria-expanded', abierta ? 'true' : 'false');
+    });
+}
+
 // 3. Buscador de hilos (filtra las tarjetas de la portada)
 const buscador = document.getElementById('buscador');
 if (buscador) {

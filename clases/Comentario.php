@@ -42,6 +42,21 @@ class Comentario
         return $this->esDelAgente() ? $this->autorNombre . ' · agente IA' : $this->autorNombre;
     }
 
+    // Datos públicos del comentario para la API. $usuario decide si puede borrarlo.
+    public function toArray(?Usuario $usuario = null): array
+    {
+        return [
+            'id' => $this->id,
+            'hilo_id' => $this->hiloId,
+            'padre_id' => $this->padreId,
+            'autor' => $this->getAutor(),
+            'del_agente' => $this->esDelAgente(),
+            'contenido' => $this->contenido,
+            'fecha' => $this->fecha,
+            'puede_borrar' => $usuario ? $usuario->puedeModerar($this->usuarioId) : false,
+        ];
+    }
+
     public function mencionaAlAgente(): bool
     {
         return stripos($this->contenido, Agente::MENCION) !== false;

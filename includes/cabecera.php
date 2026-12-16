@@ -9,12 +9,14 @@ $usuarioActual = Sesion::usuario($conexion);
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?php echo e($titulo ?? 'deadneuron'); ?></title>
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="cabecera">
     <a class="logo" href="index.php">deadneuron</a>
-    <nav>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="navegacion">Menú</button>
+    <nav id="navegacion" aria-label="Principal">
       <ul>
         <li><a href="index.php#agente">Hilos del agente</a></li>
         <li><a href="index.php#humanos">Sección humana</a></li>

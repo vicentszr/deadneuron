@@ -61,6 +61,23 @@ class Hilo
         return mb_strlen($texto) > $caracteres ? mb_substr($texto, 0, $caracteres) . '…' : $texto;
     }
 
+    // Datos públicos del hilo para las respuestas JSON de la API.
+    public function toArray(): array
+    {
+        return [
+            'id' => $this->id,
+            'titulo' => $this->titulo,
+            'resumen' => $this->getResumen(),
+            'autor' => $this->getAutor(),
+            'del_agente' => $this->esDelAgente(),
+            'fuente_url' => $this->fuenteUrl,
+            'fecha' => $this->fecha,
+            'total_comentarios' => $this->totalComentarios,
+            'total_me_gusta' => $this->totalMeGusta,
+            'url' => 'hilo.php?id=' . $this->id,
+        ];
+    }
+
     /**
      * Lista hilos. Filtros opcionales:
      *  'tipo' => 'agente' | 'humano', 'usuario_id' => int, 'q' => texto, 'limite' => int

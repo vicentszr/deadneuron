@@ -30,7 +30,7 @@ function tarjeta(Hilo $hilo): void
       <p class="etiqueta">Último hilo del agente</p>
       <h2><a href="hilo.php?id=<?php echo $principal->getId(); ?>"><?php echo e($principal->getTitulo()); ?></a></h2>
       <p class="meta"><?php echo e($principal->getAutor()); ?> · <?php echo fecha_corta($principal->getFecha()); ?></p>
-      <p><?php echo e($principal->getResumen(400)); ?></p>
+      <p class="texto"><?php echo e($principal->getResumen(400)); ?></p>
       <a class="boton" href="hilo.php?id=<?php echo $principal->getId(); ?>">Leer el hilo y comentar</a>
     </section>
     <?php endif; ?>
