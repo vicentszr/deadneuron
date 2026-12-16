@@ -12,3 +12,7 @@ Thumbs.db
 # Logs
 *.log
 
+
+# Configuración local con claves
+config.php
+agente/estado.json

@@ -82,6 +82,31 @@ class Comentario
         return $total;
     }
 
+    /**
+     * Comentarios que mencionan al agente y que el agente todavía no ha
+     * respondido. Devuelve también el hilo para que el agente tenga contexto.
+     */
+    public static function pendientesDelAgente(mysqli $conexion, Agente $agente, int $limite = 10): array
+    {
+        $agenteId = $agente->getId();
+        $patron = '%' . Agente::MENCION . '%';
+        $sql = 'SELECT c.id, c.hilo_id, c.contenido, c.fecha, u.nombre AS autor,
+                       h.titulo AS hilo_titulo, h.contenido AS hilo_contenido
+                FROM comentarios c
+                JOIN usuarios u ON u.id = c.usuario_id
+                JOIN hilos h ON h.id = c.hilo_id
+                WHERE c.contenido LIKE ? AND c.usuario_id <> ?
+                  AND NOT EXISTS (SELECT 1 FROM comentarios r
+                                  WHERE r.comentario_padre_id = c.id AND r.usuario_id = ?)
+                ORDER BY c.fecha LIMIT ?';
+        $consulta = mysqli_prepare($conexion, $sql);
+        mysqli_stmt_bind_param($consulta, 'siii', $patron, $agenteId, $agenteId, $limite);
+        mysqli_stmt_execute($consulta);
+        $filas = mysqli_fetch_all(mysqli_stmt_get_result($consulta), MYSQLI_ASSOC);
+        mysqli_stmt_close($consulta);
+        return $filas;
+    }
+
     public static function validar(string $contenido): array
     {
         $largo = mb_strlen(trim($contenido));

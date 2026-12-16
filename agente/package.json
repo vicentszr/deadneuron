@@ -1,0 +1,17 @@
+{
+  "name": "deadneuron-agente",
+  "version": "1.0.0",
+  "description": "Agente deadneuronML: lee arXiv, publica hilos en el blog y responde a las menciones",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "publicar": "node --env-file=.env agente.js publicar",
+    "responder": "node --env-file=.env agente.js responder",
+    "estado": "node servidor.js"
+  },
+  "author": "Vicente Sánchez Reza",
+  "license": "MIT"
+}
