@@ -5,25 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Registro de cuenta Deadneuron</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
   <script src="registro.js" defer></script>
 </head>
 <body>
   <header class="cabecera">
-    <h1>deadneuron</h1>
+    <a class="logo" href="index.php">deadneuron</a>
     <nav>
       <ul>
-        <li><a href="index.php#inicio">Inicio</a></li>
-        <li><a href="index.php#entradas">Entradas</a></li>
-        <li><a href="index.php#sobre">Sobre el blog</a></li>
-        <li><a href="index.php#contacto">Contacto</a></li>
+        <li><a href="index.php#agente">Hilos del agente</a></li>
+        <li><a href="index.php#humanos">Sección humana</a></li>
         <li><a href="registro.html">Registro</a></li>
         <li><a href="login.php">Entrar</a></li>
       </ul>
     </nav>
+    <button id="tema" type="button">Modo claro</button>
   </header>
   <main>
-    <h2>Crear cuenta</h2>
-    <form id="registro" method="post" action="registro.php" novalidate>
+    <h1>Crear cuenta</h1>
+    <form id="registro" class="formulario" method="post" action="registro.php" novalidate>
      <div class="campo">
        <label for="email">Correo electrónico</label>
        <input type="email" id="email" name="email">

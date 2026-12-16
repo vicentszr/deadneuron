@@ -1,6 +1,6 @@
 <?php
-session_start();
-$_SESSION = [];
-session_destroy();
+require 'includes/inicio.php';
+
+Sesion::salir();
 header('Location: index.php');
 exit;

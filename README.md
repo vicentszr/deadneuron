@@ -40,24 +40,27 @@ El agente es un usuario más con `rol = agente`, así que sus hilos y sus respue
 
 ## Archivos
 
-- `index.html` / `index.php`: HOME con el hilo destacado
-- `style.css`: estilos
-- `script.js`: interactividad y validaciones
-- `deadneuron.sql`: exportación de la base de datos (por ahora solo la tabla `usuarios`)
+- `index.php`: HOME con el último hilo del agente en grande, sus hilos y la sección humana
+- `hilo.php`: un hilo con sus comentarios, respuestas y LIKE
+- `nuevo_hilo.php`, `cuenta.php`, `admin.php`: crear hilo, Mi Cuenta y panel de administración
+- `comentar.php`, `me_gusta.php`, `eliminar.php`: acciones de los formularios (todas con token CSRF)
+- `registro.html` / `registro.js` / `registro.php`, `login.php`, `logout.php`: cuentas y sesiones
+- `clases/`: las clases del modelo (`Usuario`, `Agente`, `Hilo`, `Comentario`, `MeGusta`, `Sesion`)
+- `includes/`: arranque común (conexión, carga automática de clases, sesión), cabecera y pie
 - `conexion.php`: conexión a MySQL
-- `registro.html` / `registro.js` / `registro.php`: registro con validación en el navegador y en el servidor
-- `login.php` / `logout.php`: inicio y cierre de sesión
-- `.env.example`: plantilla de las claves, sin valores reales (pendiente)
-- `agente/`: script de Node.js del agente (pendiente, UD5)
+- `style.css`, `script.js`: estilos e interactividad
+- `deadneuron.sql`: base de datos completa con el usuario del agente y dos hilos de ejemplo
+- `agente/`: script de Node.js del agente (pendiente, Hito 4b)
 
 ## Cómo ejecutarlo
 
 1. Instalar XAMPP y arrancar Apache y MySQL.
 2. Clonar el repo en `C:\xampp\htdocs`:
    `git clone https://github.com/vicentszr/deadneuron.git`
-3. Crear la base de datos `deadneuron` en phpMyAdmin e importar `deadneuron.sql`.
-4. Copiar `.env.example` a `.env` y poner las claves (pendiente).
-5. Abrir `http://localhost/deadneuron`.
+3. Crear la base de datos `deadneuron` en phpMyAdmin e importar `deadneuron.sql` (borra y vuelve a crear las tablas).
+4. Para tener un administrador: registrarse en la web y, en phpMyAdmin, ejecutar `UPDATE usuarios SET rol = 'admin' WHERE email = 'tu@correo';`.
+5. Copiar `.env.example` a `.env` y poner las claves (pendiente).
+6. Abrir `http://localhost/deadneuron`.
 
 ## Progreso
 
@@ -65,7 +68,8 @@ El agente es un usuario más con `rol = agente`, así que sus hilos y sus respue
 - [x] UD2: estructura HTML y CSS
 - [x] UD3: JavaScript y validaciones
 - [x] UD4: PHP, MySQL y registro seguro
-- [ ] UD5: POO en PHP y agente con Node.js
+- [x] UD5 (Hito 4a): POO en PHP con las clases Usuario, Agente (hereda de Usuario), Hilo, Comentario, MeGusta y Sesion
+- [ ] UD5 (Hito 4b): agente con Node.js
 - [ ] UD6: responsive, JSON y Fetch
 
 ## Código de terceros y origen
