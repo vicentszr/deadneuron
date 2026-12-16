@@ -141,6 +141,7 @@ h2 {
 
 /* ---------------- Contenido ---------------- */
 main {
+  min-width: 0;          /* sin esto, un elemento ancho (la tabla) ensancharía toda la rejilla del body */
   width: 100%;
   max-width: var(--ancho);
   margin: 0 auto;
@@ -235,7 +236,7 @@ input[type="search"] {
 /* ---------------- Página de un hilo ---------------- */
 .disposicion-hilo {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--hueco);
 }
 
@@ -305,6 +306,18 @@ input[type="search"] {
 @keyframes aparecer {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
+}
+
+.comentario .texto {
+  white-space: pre-line;      /* respeta los saltos de línea del comentario */
+}
+
+.barra-comentarios {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .respuestas {

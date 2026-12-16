@@ -48,7 +48,8 @@ El agente es un usuario más con `rol = agente`, así que sus hilos y sus respue
 - `clases/`: las clases del modelo (`Usuario`, `Agente`, `Hilo`, `Comentario`, `MeGusta`, `Sesion`)
 - `includes/`: arranque común (conexión, carga automática de clases, sesión), cabecera y pie
 - `conexion.php`: conexión a MySQL
-- `style.css`, `script.js`: estilos e interactividad
+- `style.css`, `script.js`: estilos (responsive con Grid y Flexbox) e interactividad (validaciones, menú, tema y Fetch)
+- `documentacion_proyecto.md`: documentación completa del proyecto (descripción, tecnologías, funcionalidades, instrucciones, seguridad y API)
 - `deadneuron.sql`: base de datos completa con el usuario del agente y dos hilos de ejemplo
 - `api/hilos.php`, `api/comentarios.php`, `api/me_gusta.php`: endpoints JSON del blog
 - `api/agente.php`: API JSON del agente, protegida con la clave de `config.php`
@@ -88,7 +89,7 @@ Para que publique solo, se puede programar `npm run publicar` y `npm run respond
 - [x] UD5 (Hito 4a): POO en PHP con las clases Usuario, Agente (hereda de Usuario), Hilo, Comentario, MeGusta y Sesion
 - [x] UD5 (Hito 4b): agente con Node.js que lee arXiv, publica hilos y responde a las menciones a través de una API con clave
 - [x] UD6 (Hito 5a): diseño responsive con Grid y Flexbox (móvil, tableta y escritorio) y endpoints que devuelven y aceptan JSON
-- [ ] UD6 (Hito 5b): Fetch en comentarios, LIKE y buscador, y documentación final
+- [x] UD6 (Hito 5b): Fetch en comentarios, respuestas, LIKE y buscador en vivo, y documentación final (`documentacion_proyecto.md`)
 
 ## Código de terceros y origen
 

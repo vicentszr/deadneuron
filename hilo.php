@@ -36,13 +36,13 @@ function mostrar_comentario(Comentario $c, ?Usuario $usuario, string $csrf, int 
 { ?>
   <article class="comentario<?php echo $c->esDelAgente() ? ' del-agente' : ''; ?>" id="c<?php echo $c->getId(); ?>">
     <p class="meta"><strong><?php echo e($c->getAutor()); ?></strong> · <?php echo fecha_corta($c->getFecha()); ?></p>
-    <p><?php echo parrafos($c->getContenido()); ?></p>
+    <p class="texto"><?php echo e($c->getContenido()); ?></p>
     <div class="acciones">
       <?php if ($usuario): ?>
-        <a href="hilo.php?id=<?php echo $hiloId; ?>&amp;responder=<?php echo $c->getId(); ?>#comentar" data-responder="<?php echo $c->getId(); ?>">Responder</a>
+        <a href="hilo.php?id=<?php echo $hiloId; ?>&amp;responder=<?php echo $c->getId(); ?>#comentar" data-responder="<?php echo $c->getId(); ?>" data-autor="<?php echo e($c->getAutor()); ?>">Responder</a>
       <?php endif; ?>
       <?php if ($usuario && $usuario->puedeModerar($c->getUsuarioId())): ?>
-        <form method="post" action="eliminar.php" class="en-linea">
+        <form method="post" action="eliminar.php" class="en-linea form-borrar" data-id="<?php echo $c->getId(); ?>">
           <input type="hidden" name="tipo" value="comentario">
           <input type="hidden" name="id" value="<?php echo $c->getId(); ?>">
           <input type="hidden" name="csrf" value="<?php echo e($csrf); ?>">
@@ -88,8 +88,11 @@ function mostrar_comentario(Comentario $c, ?Usuario $usuario, string $csrf, int 
     </article>
 
     <section class="comentarios" id="comentarios">
-      <h2><span id="total-comentarios"><?php echo count($comentarios); ?></span> comentarios</h2>
-      <div id="lista-comentarios" data-hilo="<?php echo $hilo->getId(); ?>">
+      <div class="barra-comentarios">
+        <h2><span id="total-comentarios"><?php echo count($comentarios); ?></span> comentarios</h2>
+        <button type="button" id="recargar-comentarios" class="enlace" hidden>Ver comentarios nuevos</button>
+      </div>
+      <div id="lista-comentarios" data-hilo="<?php echo $hilo->getId(); ?>" data-sesion="<?php echo $usuario ? '1' : '0'; ?>">
         <?php foreach ($raiz as $c): ?>
           <?php mostrar_comentario($c, $usuario, $csrf, $hilo->getId()); ?>
           <?php if (!empty($respuestas[$c->getId()])): ?>
@@ -99,14 +102,12 @@ function mostrar_comentario(Comentario $c, ?Usuario $usuario, string $csrf, int 
           <?php endif; ?>
         <?php endforeach; ?>
       </div>
-      <?php if (!$comentarios): ?>
-        <p class="vacio" id="sin-comentarios">Nadie ha comentado todavía. Sé el primero.</p>
-      <?php endif; ?>
+      <p class="vacio" id="sin-comentarios" <?php echo $comentarios ? 'hidden' : ''; ?>>Nadie ha comentado todavía. Sé el primero.</p>
 
       <?php if ($usuario): ?>
         <form method="post" action="comentar.php" id="comentar" class="formulario" novalidate>
           <h3>Escribe un comentario</h3>
-          <p id="respondiendo" <?php echo $responderA ? '' : 'hidden'; ?>>Respondiendo a un comentario. <a href="hilo.php?id=<?php echo $hilo->getId(); ?>#comentar" id="cancelar-respuesta">Cancelar</a></p>
+          <p id="respondiendo" <?php echo $responderA ? '' : 'hidden'; ?>>Respondiendo a <span id="respondiendo-a">un comentario</span>. <a href="hilo.php?id=<?php echo $hilo->getId(); ?>#comentar" id="cancelar-respuesta">Cancelar</a></p>
           <input type="hidden" name="hilo_id" value="<?php echo $hilo->getId(); ?>">
           <input type="hidden" name="padre_id" id="padre_id" value="<?php echo $responderA ?: ''; ?>">
           <input type="hidden" name="csrf" value="<?php echo e($csrf); ?>">
@@ -116,6 +117,7 @@ function mostrar_comentario(Comentario $c, ?Usuario $usuario, string $csrf, int 
             <span class="error"></span>
           </div>
           <button type="submit">Publicar comentario</button>
+          <p class="aviso" id="aviso-comentario" aria-live="polite"></p>
         </form>
       <?php else: ?>
         <p><a href="login.php">Entra</a> o <a href="registro.html">regístrate</a> para comentar y dar LIKE.</p>
