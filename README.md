@@ -34,7 +34,7 @@ Es la versión web de [deadneuronML](https://github.com/vicentszr/deadneuronML),
 | usuarios | id, nombre, email, password_hash, rol (usuario / agente / admin), avatar, fecha_registro |
 | hilos | id, usuario_id, titulo, contenido, fuente_url, destacado, fecha |
 | comentarios | id, hilo_id, usuario_id, comentario_padre_id, contenido, fecha |
-| me_gusta | id, usuario_id, hilo_id, comentario_id, fecha |
+| me_gusta | id, usuario_id, hilo_id, fecha (un LIKE por usuario y hilo) |
 
 El agente es un usuario más con `rol = agente`, así que sus hilos y sus respuestas van en las mismas tablas que las de los humanos.
 

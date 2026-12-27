@@ -12,14 +12,24 @@ if (!$hilo) {
 }
 
 $comentarios = Comentario::listarPorHilo($conexion, $hilo->getId());
-// Respuestas agrupadas por el comentario al que responden.
+// Respuestas agrupadas por el comentario que abre la conversación. Una respuesta
+// a otra respuesta va en el mismo bloque, igual que hace script.js: si se
+// agrupara por su padre directo, no se pintaría en ningún sitio.
 $respuestas = [];
 $raiz = [];
+$padres = [];
 foreach ($comentarios as $comentario) {
-    if ($comentario->getPadreId() === null) {
+    $padres[$comentario->getId()] = $comentario->getPadreId();
+}
+foreach ($comentarios as $comentario) {
+    $origen = $comentario->getId();
+    while (($padres[$origen] ?? null) !== null) {
+        $origen = $padres[$origen];
+    }
+    if ($origen === $comentario->getId()) {
         $raiz[] = $comentario;
     } else {
-        $respuestas[$comentario->getPadreId()][] = $comentario;
+        $respuestas[$origen][] = $comentario;
     }
 }
 
