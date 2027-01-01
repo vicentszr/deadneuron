@@ -167,6 +167,7 @@ Los errores devuelven `{"ok": false, "error": "..."}` con el código HTTP adecua
 - API del agente sin clave (401) y agente de Node.js contra servicios simulados de arXiv y Claude: publica un hilo, no repite artículos ya publicados y responde una sola vez a cada mención.
 - Diseño revisado a 390 px (móvil), 768 px (tableta) y 1280 px (escritorio) con las herramientas de desarrollo del navegador.
 - Repaso final del 31/12/2026 en un entorno de prueba (Linux, Apache 2.4.58, PHP 8.3.6 y MariaDB 10.11.14, no en XAMPP): registro, login, comentarios, respuestas, LIKE, buscador, permisos, CSRF, XSS, inyección SQL y ausencia de desplazamiento horizontal a 320, 390, 768 y 1280 px. Los fallos encontrados se corrigieron: respuestas a respuestas que no se veían al recargar, error de PHP a la vista con MySQL parado, `agente/.env` descargable, comodines `%` y `_` en el buscador, parámetros enviados como lista y títulos largos en Mi Cuenta en el móvil.
+- Comprobación en XAMPP el 01/01/2027 (Windows, Apache 2.4.58 y PHP 8.2.12): registro con errores y correcto, inicio de sesión, LIKE, comentar, responder, borrar, publicar y borrar un hilo, buscador, permisos, respuestas de la API (401, 403 y 404) y vista a 375 px.
 
 ## 11. Mejoras futuras
 
