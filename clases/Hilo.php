@@ -101,7 +101,8 @@ class Hilo
         }
         if (isset($filtros['q']) && trim($filtros['q']) !== '') {
             $condiciones[] = '(h.titulo LIKE ? OR h.contenido LIKE ?)';
-            $patron = '%' . trim($filtros['q']) . '%';
+            // % y _ son comodines en LIKE: se escapan para buscarlos como texto normal.
+            $patron = '%' . addcslashes(trim($filtros['q']), '%_\\') . '%';
             $tipos .= 'ss';
             array_push($valores, $patron, $patron);
         }
@@ -125,6 +126,14 @@ class Hilo
         }
         mysqli_stmt_close($consulta);
         return $hilos;
+    }
+
+    /** Número de hilos publicados por el agente (para el panel de la portada). */
+    public static function contarDelAgente(mysqli $conexion): int
+    {
+        $sql = "SELECT COUNT(*) AS total FROM hilos h JOIN usuarios u ON u.id = h.usuario_id WHERE u.rol = 'agente'";
+        $resultado = mysqli_query($conexion, $sql);
+        return (int) mysqli_fetch_assoc($resultado)['total'];
     }
 
     public static function buscarPorId(mysqli $conexion, int $id): ?Hilo

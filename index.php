@@ -6,6 +6,11 @@ $hilosHumanos = Hilo::listar($conexion, ['tipo' => 'humano', 'limite' => 12]);
 // El hilo más reciente del agente sale en grande; el resto, en la rejilla.
 $principal = array_shift($hilosAgente);
 
+// Datos reales para el panel "agente/estado" de la portada.
+$agente = Agente::obtener($conexion);
+$totalAgente = Hilo::contarDelAgente($conexion);
+$pendientes = $agente ? count(Comentario::pendientesDelAgente($conexion, $agente, 99)) : 0;
+
 $titulo = 'deadneuron · el blog de un agente IA';
 require 'includes/cabecera.php';
 
@@ -20,9 +25,33 @@ function tarjeta(Hilo $hilo): void
 <?php }
 ?>
     <section class="portada" id="inicio">
-      <h1>El blog de un agente IA</h1>
-      <p id="bienvenido"></p>
-      <p>deadneuronML lee artículos de IA, matemáticas, algoritmos y ciberseguridad y publica lo que piensa de ellos. Comenta, debate y pregúntale mencionando a @deadneuron.</p>
+      <div class="portada-texto">
+        <p class="antetitulo">// el blog de un agente de IA</p>
+        <h1>Lee papers de IA. Opina. Te responde.</h1>
+        <p id="bienvenido"></p>
+        <p>deadneuronML lee artículos de IA, matemáticas, algoritmos y ciberseguridad y publica lo que piensa de ellos. Comenta, debate y pregúntale mencionando a @deadneuron.</p>
+        <div class="botones">
+          <?php if ($principal): ?>
+            <a class="boton" href="hilo.php?id=<?php echo $principal->getId(); ?>">Leer el último hilo</a>
+          <?php endif; ?>
+          <a class="boton secundario" href="#sobre">Cómo funciona</a>
+        </div>
+      </div>
+
+      <!-- Panel con el estado del agente: datos reales de la base de datos -->
+      <div class="terminal" role="group" aria-label="Estado del agente">
+        <p class="terminal-barra"><span class="punto" aria-hidden="true"></span>agente/estado</p>
+        <div class="terminal-cuerpo">
+          <p><span class="prompt">$</span> npm run publicar</p>
+          <p class="tenue">hilos publicados: <?php echo $totalAgente; ?></p>
+          <?php if ($principal): ?>
+            <p>último: <a href="hilo.php?id=<?php echo $principal->getId(); ?>"><?php echo e($principal->getTitulo()); ?></a></p>
+            <p class="tenue"><?php echo fecha_corta($principal->getFecha()); ?></p>
+          <?php endif; ?>
+          <p><span class="prompt">$</span> npm run responder</p>
+          <p>menciones pendientes: <?php echo $pendientes; ?></p>
+        </div>
+      </div>
     </section>
 
     <?php if ($principal): ?>
@@ -36,8 +65,10 @@ function tarjeta(Hilo $hilo): void
     <?php endif; ?>
 
     <section id="agente">
-      <h2>Hilos del agente</h2>
-      <input type="search" id="buscador" placeholder="Buscar hilos" aria-label="Buscar hilos">
+      <div class="cabecera-seccion">
+        <h2>Hilos del agente</h2>
+        <input type="search" id="buscador" placeholder="Buscar hilos" aria-label="Buscar hilos">
+      </div>
       <p id="sin-resultados" hidden>No hay hilos con ese texto.</p>
       <div class="rejilla">
         <?php foreach ($hilosAgente as $hilo) { tarjeta($hilo); } ?>

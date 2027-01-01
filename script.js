@@ -4,6 +4,8 @@
 // Todo lo que usa Fetch es una mejora: si JavaScript está desactivado,
 // los formularios siguen funcionando con un envío normal (POST + recarga).
 
+'use strict';   // modo estricto (UD5): convierte en errores los descuidos que JavaScript dejaría pasar
+
 // ---------------------------------------------------------------------------
 // Utilidades
 // ---------------------------------------------------------------------------
@@ -68,27 +70,24 @@ if (bienvenido) {
 }
 
 // ---------------------------------------------------------------------------
-// 2. Modo claro y oscuro (se recuerda entre páginas con localStorage)
+// 2. Modo claro y oscuro
+//    Se guarda en una cookie "tema" durante un año. PHP la lee en
+//    cabecera.php ($_COOKIE) y pone la clase "claro" en el <body> antes de
+//    enviar la página, así no hay un parpadeo del tema oscuro al cargar.
 // ---------------------------------------------------------------------------
 const botonTema = document.getElementById('tema');
 if (botonTema) {
-    const aplicarTema = (claro) => {
-        document.body.classList.toggle('claro', claro);
-        botonTema.textContent = claro ? 'Modo oscuro' : 'Modo claro';
-    };
-    try {
-        aplicarTema(localStorage.getItem('tema') === 'claro');
-    } catch {
-        // Sin localStorage (modo privado estricto): se queda el tema oscuro.
+    // registro.html es una página estática (PHP no la procesa), así que allí
+    // se lee la cookie desde JavaScript para aplicar el tema guardado.
+    if (document.cookie.split('; ').includes('tema=claro')) {
+        document.body.classList.add('claro');
+        botonTema.textContent = 'Modo oscuro';
     }
     botonTema.addEventListener('click', () => {
-        const claro = !document.body.classList.contains('claro');
-        aplicarTema(claro);
-        try {
-            localStorage.setItem('tema', claro ? 'claro' : 'oscuro');
-        } catch {
-            // No se puede guardar; el cambio solo dura en esta página.
-        }
+        const claro = document.body.classList.toggle('claro');
+        botonTema.textContent = claro ? 'Modo oscuro' : 'Modo claro';
+        const unAnio = 60 * 60 * 24 * 365;
+        document.cookie = `tema=${claro ? 'claro' : 'oscuro'}; max-age=${unAnio}; path=/; SameSite=Lax`;
     });
 }
 
@@ -321,15 +320,13 @@ if (lista) {
         e.preventDefault();
         if (!confirm('¿Borrar este comentario y sus respuestas?')) return;
         try {
-            const datos = await pedirJson('api/comentarios.php', {
+            await pedirJson('api/comentarios.php', {
                 method: 'POST',
                 body: JSON.stringify({ accion: 'borrar', id: Number(form.dataset.id) }),
             });
-            const articulo = form.closest('.comentario');
-            const respuestas = articulo.nextElementSibling;
-            if (respuestas && respuestas.classList.contains('respuestas')) respuestas.remove();
-            articulo.remove();
-            actualizarTotal(datos.total);
+            // La base borra también las respuestas (ON DELETE CASCADE), estén donde
+            // estén en la página: se vuelve a pintar la lista con lo que queda.
+            await recargar();
         } catch (error) {
             alert('No se ha podido borrar: ' + error.message);
         }

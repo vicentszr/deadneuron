@@ -1,6 +1,11 @@
 <?php
 // Cabecera común. Antes de incluirla, la página define $titulo.
 $usuarioActual = Sesion::usuario($conexion);
+
+// Tema guardado en una cookie (UD5: $_COOKIE). Se lee aquí, en el servidor,
+// para que la página llegue ya con el tema bueno y no parpadee al cargar.
+// Solo se aceptan dos valores: cualquier otra cosa se trata como "oscuro".
+$temaClaro = ($_COOKIE['tema'] ?? '') === 'claro';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -10,13 +15,17 @@ $usuarioActual = Sesion::usuario($conexion);
   <meta name="csrf" content="<?php echo e(Sesion::tokenCsrf()); ?>">
   <title><?php echo e($titulo ?? 'deadneuron'); ?></title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Fuentes: Inter (texto), JetBrains Mono (datos del agente) y Newsreader (títulos del modo claro) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="script.js" defer></script>
 </head>
-<body>
+<body<?php echo $temaClaro ? ' class="claro"' : ''; ?>>
   <header class="cabecera">
-    <a class="logo" href="index.php">deadneuron</a>
+    <a class="logo" href="index.php">deadneuron<span class="cursor" aria-hidden="true">_</span></a>
     <button id="menu" type="button" aria-expanded="false" aria-controls="navegacion">Menú</button>
     <nav id="navegacion" aria-label="Principal">
       <ul>
@@ -35,6 +44,6 @@ $usuarioActual = Sesion::usuario($conexion);
         <?php endif; ?>
       </ul>
     </nav>
-    <button id="tema" type="button">Modo claro</button>
+    <button id="tema" type="button"><?php echo $temaClaro ? 'Modo oscuro' : 'Modo claro'; ?></button>
   </header>
   <main>
