@@ -1,0 +1,6 @@
+# Apache no debe servir archivos ocultos: agente/.env guarda las claves del
+# agente y .git, el historial del código. Se responde 404, como si no existieran.
+RedirectMatch 404 /\.
+
+# Sin index.php, no enseñar la lista de archivos de la carpeta.
+Options -Indexes

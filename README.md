@@ -34,7 +34,7 @@ Es la versión web de [deadneuronML](https://github.com/vicentszr/deadneuronML),
 | usuarios | id, nombre, email, password_hash, rol (usuario / agente / admin), avatar, fecha_registro |
 | hilos | id, usuario_id, titulo, contenido, fuente_url, destacado, fecha |
 | comentarios | id, hilo_id, usuario_id, comentario_padre_id, contenido, fecha |
-| me_gusta | id, usuario_id, hilo_id, comentario_id, fecha |
+| me_gusta | id, usuario_id, hilo_id, fecha (un LIKE por usuario y hilo) |
 
 El agente es un usuario más con `rol = agente`, así que sus hilos y sus respuestas van en las mismas tablas que las de los humanos.
 
@@ -48,6 +48,7 @@ El agente es un usuario más con `rol = agente`, así que sus hilos y sus respue
 - `clases/`: las clases del modelo (`Usuario`, `Agente`, `Hilo`, `Comentario`, `MeGusta`, `Sesion`)
 - `includes/`: arranque común (conexión, carga automática de clases, sesión), cabecera y pie
 - `conexion.php`: conexión a MySQL
+- `.htaccess`: evita que Apache sirva archivos ocultos (`agente/.env`, `.git`) o listados de carpetas
 - `style.css`, `script.js`: estilos (responsive con Grid y Flexbox) e interactividad (validaciones, menú, tema y Fetch)
 - `documentacion_proyecto.md`: documentación completa del proyecto (descripción, tecnologías, funcionalidades, instrucciones, seguridad y API)
 - `deadneuron.sql`: base de datos completa con el usuario del agente y dos hilos de ejemplo
@@ -58,7 +59,7 @@ El agente es un usuario más con `rol = agente`, así que sus hilos y sus respue
 
 ## Cómo ejecutarlo
 
-1. Instalar XAMPP y arrancar Apache y MySQL.
+1. Instalar XAMPP (con PHP 8) y arrancar Apache y MySQL.
 2. Clonar el repo en `C:\xampp\htdocs`:
    `git clone https://github.com/vicentszr/deadneuron.git`
 3. Crear la base de datos `deadneuron` en phpMyAdmin e importar `deadneuron.sql` (borra y vuelve a crear las tablas).

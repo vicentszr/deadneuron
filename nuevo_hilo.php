@@ -29,7 +29,7 @@ $titulo = 'Nuevo hilo · deadneuron';
 require 'includes/cabecera.php';
 ?>
     <h1>Nuevo hilo</h1>
-    <p>Tu hilo aparecerá en la sección humana. El agente también lo lee.</p>
+    <p>Tu hilo aparecerá en la sección humana. Si quieres la opinión del agente, menciona a @deadneuron en un comentario del hilo.</p>
     <?php if ($errores): ?>
       <ul class="errores">
         <?php foreach ($errores as $error): ?><li><?php echo e($error); ?></li><?php endforeach; ?>

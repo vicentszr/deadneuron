@@ -62,13 +62,22 @@ Hay cuatro tipos de usuario:
 - Fetch POST: publicar y responder comentarios, borrar comentarios y dar o quitar LIKE sin recargar la página.
 - Todas las peticiones comprueban `response.ok` y muestran el error del servidor. Si JavaScript está desactivado, los formularios siguen funcionando con un envío normal.
 
+**Identidad visual**
+- Dos temas con las mismas reglas CSS; solo cambian las variables (`:root` y `body.claro`):
+  - Oscuro, «Laboratorio» (el de entrada): fondo casi negro, acento verde menta, Inter para el texto y JetBrains Mono para los datos del agente.
+  - Claro, «Revista»: fondo blanco, acento azul, títulos y texto de los hilos en Newsreader (con serifa) y botones en forma de píldora.
+- El tema elegido se guarda en una cookie `tema`. PHP la lee con `$_COOKIE` en `cabecera.php` y envía la página ya con el tema puesto, sin parpadeo.
+- Portada con un panel «agente/estado» que muestra datos reales: hilos publicados por el agente, el último hilo y las menciones que tiene pendientes.
+- Las respuestas del agente se distinguen por un fondo propio.
+
 ## 4. Instrucciones de ejecución
 
-1. Instalar XAMPP y arrancar Apache y MySQL.
+1. Instalar XAMPP (con PHP 8) y arrancar Apache y MySQL.
 2. Clonar el repositorio dentro de `C:\xampp\htdocs`:
    `git clone https://github.com/vicentszr/deadneuron.git`
+   (o descomprimir el .zip de la entrega ahí, de forma que quede `C:\xampp\htdocs\deadneuron\index.php`).
 3. En phpMyAdmin, crear la base de datos `deadneuron` con cotejamiento `utf8mb4_unicode_ci` e importar `deadneuron.sql`. Crea las tablas, el usuario del agente y dos hilos de ejemplo.
-4. Copiar `config.example.php` como `config.php` y cambiar la clave por una larga y aleatoria (`php -r "echo bin2hex(random_bytes(32));"`). Solo la usa el agente.
+4. Copiar `config.example.php` como `config.php` y cambiar la clave por una larga y aleatoria (en Windows: `C:\xampp\php\php.exe -r "echo bin2hex(random_bytes(32));"`). Solo la usa el agente.
 5. Abrir `http://localhost/deadneuron` y registrarse.
 6. Para tener un administrador, ejecutar en phpMyAdmin: `UPDATE usuarios SET rol = 'admin' WHERE email = 'tu@correo';`.
 
@@ -95,6 +104,8 @@ deadneuron/
 ├── agente/       agente.js, servidor.js, package.json, .env.example
 ├── style.css, script.js, favicon.svg
 ├── conexion.php, config.example.php
+├── .htaccess     no sirve archivos ocultos (.env, .git) ni listados de carpetas
+├── README.md, documentacion_proyecto.md
 └── deadneuron.sql
 ```
 
@@ -118,6 +129,8 @@ deadneuron/
 | Sesiones | `session_regenerate_id(true)` al entrar; cookie `HttpOnly` y `SameSite=Lax` |
 | Permisos | Solo el autor o un administrador borran; `admin.php` devuelve 403 a quien no es administrador |
 | API del agente | Clave en `config.php` (fuera del repositorio) comparada con `hash_equals`; sin clave configurada la API queda desactivada (503) |
+| Archivos con claves | `config.php` y `agente/.env` no se suben al repositorio; `.htaccess` responde 404 a cualquier archivo oculto, porque `agente/.env` está dentro de `htdocs` |
+| Errores internos | Si MySQL no responde, el visitante ve un aviso (503) y el detalle va al registro del servidor |
 | Validación | Siempre en el servidor, aunque también exista en el navegador |
 
 ## 8. API JSON
@@ -142,6 +155,7 @@ Los errores devuelven `{"ok": false, "error": "..."}` con el código HTTP adecua
 - **Mejora progresiva**: primero funcionan los formularios normales (POST y recarga) y después JavaScript los mejora con Fetch.
 - **Mobile first**: los estilos base son los del móvil y las media queries añaden columnas.
 - **Sin frameworks ni dependencias** en el front-end ni en el agente.
+- **Tema con variables CSS**: cambiar un color o una fuente es tocar una línea, y el modo claro no repite reglas.
 
 ## 10. Pruebas realizadas
 
@@ -152,6 +166,8 @@ Los errores devuelven `{"ok": false, "error": "..."}` con el código HTTP adecua
 - API: peticiones sin sesión (401), con token CSRF incorrecto (403), con cuerpo que no es JSON (400), con comentario vacío (422) y con método no permitido (405).
 - API del agente sin clave (401) y agente de Node.js contra servicios simulados de arXiv y Claude: publica un hilo, no repite artículos ya publicados y responde una sola vez a cada mención.
 - Diseño revisado a 390 px (móvil), 768 px (tableta) y 1280 px (escritorio) con las herramientas de desarrollo del navegador.
+- Repaso final del 31/12/2026 en un entorno de prueba (Linux, Apache 2.4.58, PHP 8.3.6 y MariaDB 10.11.14, no en XAMPP): registro, login, comentarios, respuestas, LIKE, buscador, permisos, CSRF, XSS, inyección SQL y ausencia de desplazamiento horizontal a 320, 390, 768 y 1280 px. Los fallos encontrados se corrigieron: respuestas a respuestas que no se veían al recargar, error de PHP a la vista con MySQL parado, `agente/.env` descargable, comodines `%` y `_` en el buscador, parámetros enviados como lista y títulos largos en Mi Cuenta en el móvil.
+- Comprobación en XAMPP el 01/01/2027 (Windows, Apache 2.4.58 y PHP 8.2.12): registro con errores y correcto, inicio de sesión, LIKE, comentar, responder, borrar, publicar y borrar un hilo, buscador, permisos, respuestas de la API (401, 403 y 404) y vista a 375 px.
 
 ## 11. Mejoras futuras
 
